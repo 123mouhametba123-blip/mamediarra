@@ -1,0 +1,49 @@
+@startuml
+
+actor Passager
+
+boundary Interface
+
+control Systeme
+
+database Paiement
+
+Passager -> Interface : Rechercher un trajet
+
+Interface -> Systeme : rechercher()
+
+Systeme --> Interface : Liste des trajets
+
+Interface --> Passager : Résultats
+
+Passager -> Interface : Réserver
+
+Interface -> Systeme : reserver()
+
+Systeme -> Systeme : Vérifier les places
+
+alt Places disponibles
+
+Systeme -> Paiement : Effectuer paiement
+
+Paiement --> Systeme : Paiement accepté
+
+Systeme --> Interface : Confirmation
+
+Interface --> Passager : Réservation confirmée
+
+opt Envoyer facture
+
+Systeme --> Passager : Facture
+
+end
+
+else Places indisponibles
+
+Systeme --> Interface : Refus
+
+Interface --> Passager : Aucune place
+
+end
+
+@enduml

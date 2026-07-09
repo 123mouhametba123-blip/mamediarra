@@ -1,0 +1,56 @@
+@startuml
+
+class Utilisateur{
+-id:int
+-nom:String
+-email:String
+-telephone:String
+}
+
+class Conducteur{
+-permis:String
+}
+
+class Passager{
+-note:float
+}
+
+class Trajet{
+-id:int
+-depart:String
+-arrivee:String
+-date:Date
+-heure:Time
+-tarif:double
+-placesDisponibles:int
+-/placesRestantes:int
+}
+
+class Reservation{
+-id:int
+-dateReservation:Date
+-nbPlaces:int
+-montant:double
+-statut:String
+}
+
+class Paiement{
+-id:int
+-datePaiement:Date
+-montant:double
+-mode:String
+-statut:String
+}
+
+Utilisateur <|-- Conducteur
+Utilisateur <|-- Passager
+
+Conducteur "1" -- "0..*" Trajet : publie
+
+Passager "1" -- "0..*" Reservation : effectue
+
+Trajet "1" *-- "0..*" Reservation
+
+Reservation "1" -- "1" Paiement
+
+@enduml

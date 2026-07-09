@@ -1,0 +1,35 @@
+@startuml usecase
+left to right direction
+
+actor Utilisateur
+actor Conducteur
+actor Passager
+actor "Service de Paiement" as Paiement
+
+Utilisateur <|-- Conducteur
+Utilisateur <|-- Passager
+
+rectangle "Système de Covoiturage" {
+
+    usecase "Se connecter" as UC1
+    usecase "Publier un trajet" as UC2
+    usecase "Rechercher un trajet" as UC3
+    usecase "Réserver une place" as UC4
+    usecase "Effectuer le paiement" as UC5
+    usecase "Recevoir une facture" as UC6
+    usecase "Recevoir le paiement" as UC7
+
+    UC4 .> UC5 : <<include>>
+    UC6 ..> UC4 : <<extend>>
+
+}
+
+Conducteur --> UC2
+Conducteur --> UC7
+
+Passager --> UC3
+Passager --> UC4
+
+Paiement --> UC5
+
+@enduml
