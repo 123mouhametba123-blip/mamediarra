@@ -1,0 +1,21 @@
+@startsalt ajout trajet
+{
+{+
+Ajouter un trajet
+
+Ville de départ | "Dakar"
+
+Ville d'arrivée | "Thiès"
+
+Date | "20/07/2026"
+
+Heure | "08:00"
+
+Places | "3"
+
+Tarif | "3500 FCFA"
+
+[[Annuler]] [[Publier]]
+}
+}
+@endsalt

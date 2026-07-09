@@ -1,0 +1,33 @@
+@startuml wirrframe
+
+salt
+{
+{+
+Recherche de trajet
+
+Départ       | "Dakar"
+Arrivée      | "Thiès"
+Date         | "15/07/2026"
+
+[Rechercher]
+
+--
+
+Résultats
+
+Conducteur : Ali Ndiaye
+
+Départ : Dakar
+
+Arrivée : Thiès
+
+Places : 3
+
+Tarif : 3500 FCFA
+
+[Réserver]
+
+}
+}
+
+@enduml
